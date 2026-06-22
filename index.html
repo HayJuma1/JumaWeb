@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juma House — Portal Properti Indonesia</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root {
+  --bg: #ffffff;
+  --bg2: #f7f6f2;
+  --bg3: #f0efe9;
+  --text: #1a1a1a;
+  --text2: #5a5a5a;
+  --text3: #9a9a9a;
+  --border: rgba(0,0,0,0.08);
+  --border2: rgba(0,0,0,0.14);
+  --green: #166534;
+  --green-bg: #dcfce7;
+  --green-mid: #16a34a;
+  --blue-bg: #dbeafe;
+  --blue: #1d4ed8;
+  --amber-bg: #fef3c7;
+  --amber: #b45309;
+  --red-bg: #fee2e2;
+  --red: #991b1b;
+  --accent: #166534;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --r: 10px;
+  --r2: 14px;
+}
+[data-theme=dark] {
+  --bg: #111111;
+  --bg2: #1a1a1a;
+  --bg3: #222222;
+  --text: #f0f0f0;
+  --text2: #aaaaaa;
+  --text3: #666666;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --green-bg: #052e16;
+  --blue-bg: #1e3a5f;
+  --amber-bg: #451a03;
+  --red-bg: #450a0a;
+  --shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--text);background:var(--bg);transition:background .2s,color .2s;font-size:14px;line-height:1.5}
+a{text-decoration:none;color:inherit}
+button,select,input,textarea{font-family:inherit;color:var(--text)}
+.hidden{display:none!important}
+.scr{display:none}
+.scr.on{display:block}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:56px;background:var(--bg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(8px)}
+.logo{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:16px;font-weight:700;letter-spacing:-.3px}
+.logo-icon{width:32px;height:32px;background:var(--green-bg);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--green)}
+.nav-right{display:flex;align-items:center;gap:8px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border-radius:var(--r);border:1px solid var(--border2);background:var(--bg);color:var(--text2);font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
+.btn:hover{background:var(--bg2);color:var(--text)}
+.btn-primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn-primary:hover{opacity:.85}
+.btn-green{background:var(--green-mid);color:#fff;border-color:var(--green-mid)}
+.btn-green:hover{background:var(--green)}
+.btn-danger{background:var(--red-bg);color:var(--red);border-color:transparent}
+.btn-sm{padding:5px 10px;font-size:12px}
+.btn-icon{width:36px;height:36px;padding:0}
+.btn-wa{background:#25d366;color:#fff;border-color:#25d366}
+.btn-wa:hover{background:#1ebe5c}
+.btn-block{width:100%;justify-content:center}
+
+/* FORMS */
+.lbl{display:block;font-size:12px;font-weight:600;margin-bottom:6px;color:var(--text2)}
+.inp{width:100%;padding:10px 12px;border:1px solid var(--border2);border-radius:var(--r);background:var(--bg);color:var(--text);font-size:14px;outline:none;transition:border-color .15s}
+.inp:focus{border-color:var(--green-mid)}
+.inp-icon{position:relative}
+.inp-icon i{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:16px;pointer-events:none}
+.inp-icon .inp{padding-left:36px}
+.inp-icon .inp-eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text3);padding:2px}
+select.inp{cursor:pointer}
+
+/* GRID */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+@media(max-width:600px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.pgrid{grid-template-columns:1fr}}
+
+/* CARD */
+.card{background:var(--bg);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.card-body{padding:14px}
+
+/* PROPERTY CARD */
+.pcard .ph{height:175px;overflow:hidden;position:relative;background:var(--bg2)}
+.pcard .ph img{width:100%;height:100%;object-fit:cover}
+.pcard .ph-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.pcard .price{font-size:17px;font-weight:700;color:var(--green-mid);margin-bottom:4px}
+.pcard .ptitle{font-size:13px;font-weight:600;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcard .ploc{font-size:11px;color:var(--text3);display:flex;align-items:center;gap:3px;margin-bottom:10px}
+.pcard .specs{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:10px}
+.pcard .spec{font-size:11px;color:var(--text2);display:flex;align-items:center;gap:3px;font-weight:500}
+.pcard .actions{display:flex;gap:6px}
+
+/* BADGES */
+.bdg{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+.bdg-jual{background:var(--blue-bg);color:var(--blue)}
+.bdg-sewa{background:var(--amber-bg);color:var(--amber)}
+.bdg-type{background:var(--bg3);color:var(--text2)}
+.bdg-fav{background:var(--red-bg);color:var(--red)}
+.bdg-new{background:var(--green-bg);color:var(--green)}
+
+/* OVERLAY BADGES ON CARD */
+.pcard .badges{position:absolute;top:10px;left:10px;display:flex;gap:4px;flex-wrap:wrap}
+.pcard .fav-btn{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.9);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;font-size:16px}
+.pcard .fav-btn:hover{background:#fff;transform:scale(1.1)}
+.pcard .fav-btn.active{color:#e11d48}
+
+/* STAT CARDS */
+.stat-card{background:var(--bg2);border-radius:var(--r2);padding:16px;border:1px solid var(--border)}
+.stat-num{font-size:22px;font-weight:700;margin-bottom:2px}
+.stat-lbl{font-size:11px;color:var(--text3);font-weight:500}
+
+/* TABS */
+.tabs{display:flex;gap:4px;background:var(--bg3);padding:4px;border-radius:var(--r)}
+.tab{padding:7px 14px;border-radius:7px;border:none;background:transparent;color:var(--text2);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s;white-space:nowrap}
+.tab.on{background:var(--bg);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+
+/* NOTIFICATION */
+.notif{padding:12px 14px;border-radius:var(--r);font-size:13px;font-weight:500;margin-bottom:14px;display:none}
+.notif.ok{display:flex;align-items:center;gap:8px;background:var(--green-bg);color:var(--green)}
+.notif.er{display:flex;align-items:center;gap:8px;background:var(--red-bg);color:var(--red)}
+.notif.info{display:flex;align-items:center;gap:8px;background:var(--blue-bg);color:var(--blue)}
+
+/* UPLOAD */
+.upload-zone{border:2px dashed var(--border2);border-radius:var(--r2);padding:28px 16px;text-align:center;cursor:pointer;transition:.2s;background:var(--bg2);position:relative}
+.upload-zone:hover{border-color:var(--green-mid);background:var(--green-bg)}
+.upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+
+/* MAP BOX */
+.map-box{width:100%;height:140px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+.map-box.pinned{background:var(--green-bg);border-color:var(--green-mid)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:var(--bg);border-radius:var(--r2);width:100%;max-width:480px;max-height:90vh;overflow-y:auto;border:1px solid var(--border)}
+.modal-head{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg);z-index:1}
+.modal-head h3{font-size:15px;font-weight:700}
+.modal-body{padding:18px}
+
+/* PROGRESS BAR */
+.progress-bar{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;border-radius:3px;transition:width .4s;background:var(--green-mid)}
+
+/* SEARCH HERO */
+.hero{background:var(--bg2);padding:36px 20px 28px;border-bottom:1px solid var(--border)}
+.search-wrap{max-width:560px;margin:0 auto}
+.search-box{display:flex;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r2);overflow:hidden;box-shadow:var(--shadow)}
+.search-box input{flex:1;border:none;padding:13px 14px;font-size:14px;background:transparent;outline:none;color:var(--text)}
+.search-box .sbtn{padding:0 16px;background:var(--text);color:var(--bg);border:none;cursor:pointer;font-size:13px;font-weight:600;display:flex;align-items:center;gap:5px;transition:.15s}
+.search-box .sbtn:hover{opacity:.85}
+
+/* SIDEBAR FILTER */
+.filter-bar{background:var(--bg);border:1px solid var(--border);border-radius:var(--r2);padding:14px;margin-bottom:16px}
+.filter-group{margin-bottom:12px}
+.filter-group:last-child{margin-bottom:0}
+.filter-title{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+
+/* RANGE SLIDER */
+.range-wrap{display:flex;align-items:center;gap:8px}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:4px;background:var(--bg3);border-radius:2px;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--green-mid);cursor:pointer;border:2px solid var(--bg)}
+.range-val{font-size:12px;font-weight:600;color:var(--green-mid);min-width:50px;text-align:right}
+
+/* KPR CALC */
+.kpr-result{background:var(--green-bg);border:1px solid rgba(22,101,52,.15);border-radius:var(--r);padding:14px;margin-top:14px}
+.kpr-result .num{font-size:22px;font-weight:700;color:var(--green)}
+.kpr-result .sub{font-size:12px;color:var(--green);opacity:.7}
+
+/* PROFILE PAGE */
+.profile-avatar{width:72px;height:72px;border-radius:50%;background:var(--green-bg);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:var(--green-mid);border:3px solid var(--bg);box-shadow:0 0 0 3px var(--green-bg)}
+.profile-stat{text-align:center;padding:12px;background:var(--bg2);border-radius:var(--r);border:1px solid var(--border)}
+
+/* AUTH SCREENS */
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg2);padding:20px}
+.auth-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--r2);padding:28px;width:100%;max-width:400px}
+.auth-logo{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:24px;font-size:18px;font-weight:700}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--text);color:var(--bg);padding:12px 16px;border-radius:var(--r);font-size:13px;font-weight:500;z-index:999;transform:translateY(80px);opacity:0;transition:.3s;display:flex;align-items:center;gap:8px;max-width:300px}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* SECTION */
+.sec{max-width:1100px;margin:0 auto;padding:20px}
+.sec-title{font-size:16px;font-weight:700;margin-bottom:14px}
+
+/* DETAIL PAGE */
+.det-img{width:100%;height:280px;object-fit:cover;border-radius:var(--r2);display:block;margin-bottom:16px}
+.det-img-placeholder{width:100%;height:260px;border-radius:var(--r2);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.det-info-row{display:flex;gap:6px;align-items:center;margin-bottom:6px;font-size:13px;color:var(--text2)}
+.det-info-row i{font-size:16px;color:var(--text3)}
+.det-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.det-spec{background:var(--bg2);border-radius:var(--r);padding:12px;text-align:center}
+.det-spec .sv{font-size:18px;font-weight:700}
+.det-spec .sl{font-size:11px;color:var(--text3)}
+
+/* MY LISTINGS */
+.my-listing-item{display:flex;gap:12px;align-items:center;padding:12px;background:var(--bg2);border-radius:var(--r);border:1px solid var(--border);margin-bottom:8px}
+.my-listing-thumb{width:60px;height:60px;border-radius:8px;object-fit:cover;flex-shrink:0}
+.my-listing-thumb-ph{width:60px;height:60px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:16px 0}
+
+/* ACTIVITY TIMELINE */
+.timeline-item{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.timeline-dot{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:2px}
+
+/* SCROLL */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* STICKY HEADER */
+.page-head{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--bg);position:sticky;top:56px;z-index:50;max-width:1100px;margin:0 auto}
+.page-head h2{font-size:15px;font-weight:700}
+
+/* RESPONSIVE HIDE */
+@media(max-width:480px){
+  .hide-sm{display:none!important}
+  nav{padding:0 12px}
+  .hero{padding:24px 14px 20px}
+  .sec{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- AUTH: LOGIN -->
+<div id="scr-login" class="scr on">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="logo-icon"><i class="ti ti-home"></i></div>
+        Juma<span style="color:var(--green-mid)">House</span>
+      </div>
+      <h2 style="font-size:17px;font-weight:700;margin-bottom:4px;text-align:center">Selamat datang</h2>
+      <p style="font-size:13px;color:var(--text2);text-align:center;margin-bottom:22px">Masuk ke akun properti Anda</p>
+      <div id="login-notif" class="notif"></div>
+      <div style="margin-bottom:14px">
+        <label class="lbl">Username</label>
+        <div class="inp-icon">
+          <i class="ti ti-user"></i>
+          <input class="inp" id="l-user" type="text" placeholder="username Anda" autocomplete="username">
+        </div>
+      </div>
+      <div style="margin-bottom:18px">
+        <label class="lbl">Password</label>
+        <div class="inp-icon">
+          <i class="ti ti-lock"></i>
+          <input class="inp" id="l-pass" type="password" placeholder="password Anda" autocomplete="current-password">
+          <button class="inp-eye" onclick="togglePass('l-pass',this)"><i class="ti ti-eye"></i></button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="doLogin()" style="margin-bottom:12px;padding:11px">Masuk</button>
+      <p style="text-align:center;font-size:13px;color:var(--text2)">Belum punya akun? <a onclick="goReg()" style="color:var(--green-mid);cursor:pointer;font-weight:600">Daftar sekarang</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH: REGISTER -->
+<div id="scr-reg" class="scr">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="logo-icon"><i class="ti ti-home"></i></div>
+        Juma<span style="color:var(--green-mid)">House</span>
+      </div>
+      <h2 style="font-size:17px;font-weight:700;margin-bottom:4px;text-align:center">Buat Akun Baru</h2>
+      <p style="font-size:13px;color:var(--text2);text-align:center;margin-bottom:22px">Mulai jual & cari properti Anda</p>
+      <div id="reg-notif" class="notif"></div>
+      <div class="grid2" style="margin-bottom:14px">
+        <div>
+          <label class="lbl">Nama Lengkap *</label>
+          <input class="inp" id="r-name" type="text" placeholder="Nama Anda">
+        </div>
+        <div>
+          <label class="lbl">Username *</label>
+          <input class="inp" id="r-user" type="text" placeholder="unik, tanpa spasi">
+        </div>
+      </div>
+      <div style="margin-bottom:14px">
+        <label class="lbl">Email *</label>
+        <div class="inp-icon">
+          <i class="ti ti-mail"></i>
+          <input class="inp" id="r-email" type="email" placeholder="email@anda.com">
+        </div>
+      </div>
+      <div style="margin-bottom:14px">
+        <label class="lbl">Nomor WhatsApp *</label>
+        <div class="inp-icon">
+          <i class="ti ti-brand-whatsapp"></i>
+          <input class="inp" id="r-wa" type="tel" placeholder="628xxxxxxxx">
+        </div>
+      </div>
+      <div style="margin-bottom:14px">
+        <label class="lbl">Password *</label>
+        <div class="inp-icon">
+          <i class="ti ti-lock"></i>
+          <input class="inp" id="r-pass" type="password" placeholder="min. 6 karakter" oninput="checkStrength()">
+          <button class="inp-eye" onclick="togglePass('r-pass',this)"><i class="ti ti-eye"></i></button>
+        </div>
+        <div class="progress-bar" style="margin-top:6px">
+          <div class="progress-fill" id="pstr" style="width:0%;background:#e11d48"></div>
+        </div>
+        <p id="pstr-lbl" style="font-size:11px;color:var(--text3);margin-top:4px"></p>
+      </div>
+      <div style="margin-bottom:18px">
+        <label class="lbl">Konfirmasi Password *</label>
+        <div class="inp-icon">
+          <i class="ti ti-lock-check"></i>
+          <input class="inp" id="r-pass2" type="password" placeholder="ulangi password">
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="doRegister()" style="margin-bottom:12px;padding:11px">Buat Akun</button>
+      <p style="text-align:center;font-size:13px;color:var(--text2)">Sudah punya akun? <a onclick="goLogin()" style="color:var(--green-mid);cursor:pointer;font-weight:600">Masuk</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="scr-app" class="scr">
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo" onclick="goHome()">
+    <div class="logo-icon"><i class="ti ti-home" style="font-size:16px"></i></div>
+    Juma<span style="color:var(--green-mid)">House</span>
+  </div>
+  <div class="nav-right">
+    <button class="btn btn-icon" onclick="toggleDark()" title="Mode gelap"><i class="ti ti-moon" id="dark-icon"></i></button>
+    <button class="btn btn-icon hide-sm" onclick="openKPR()" title="Kalkulator KPR"><i class="ti ti-calculator"></i></button>
+    <button class="btn btn-icon hide-sm" onclick="goFav()" title="Favorit" style="position:relative">
+      <i class="ti ti-heart"></i>
+      <span id="fav-badge" class="hidden" style="position:absolute;top:-2px;right:-2px;background:#e11d48;color:#fff;font-size:9px;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center"></span>
+    </button>
+    <div style="position:relative">
+      <button class="btn" onclick="toggleUserMenu()" style="gap:6px">
+        <div style="width:24px;height:24px;border-radius:50%;background:var(--green-bg);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--green-mid)" id="nav-avatar"></div>
+        <span id="nav-name" style="max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
+        <i class="ti ti-chevron-down" style="font-size:12px"></i>
+      </button>
+      <div id="user-menu" class="hidden" style="position:absolute;top:44px;right:0;background:var(--bg);border:1px solid var(--border);border-radius:var(--r2);min-width:180px;overflow:hidden;box-shadow:var(--shadow);z-index:200">
+        <div style="padding:12px 14px;border-bottom:1px solid var(--border)">
+          <p style="font-size:13px;font-weight:600" id="menu-name"></p>
+          <p style="font-size:11px;color:var(--text3)" id="menu-email"></p>
+        </div>
+        <button onclick="goProfile();closeMenu()" class="btn" style="width:100%;border-radius:0;border:none;justify-content:flex-start;padding:10px 14px"><i class="ti ti-user"></i> Profil Saya</button>
+        <button onclick="goMyListings();closeMenu()" class="btn" style="width:100%;border-radius:0;border:none;justify-content:flex-start;padding:10px 14px"><i class="ti ti-list"></i> Listing Saya</button>
+        <button onclick="goFav();closeMenu()" class="btn" style="width:100%;border-radius:0;border:none;justify-content:flex-start;padding:10px 14px"><i class="ti ti-heart"></i> Favorit</button>
+        <button onclick="openKPR();closeMenu()" class="btn" style="width:100%;border-radius:0;border:none;justify-content:flex-start;padding:10px 14px"><i class="ti ti-calculator"></i> Kalkulator KPR</button>
+        <div style="height:1px;background:var(--border)"></div>
+        <button onclick="doLogout()" class="btn" style="width:100%;border-radius:0;border:none;justify-content:flex-start;padding:10px 14px;color:var(--red)"><i class="ti ti-logout"></i> Keluar</button>
+      </div>
+    </div>
+    <button onclick="goAdd()" class="btn btn-green hide-sm"><i class="ti ti-plus"></i> Pasang Iklan</button>
+  </div>
+</nav>
+
+<!-- PAGE: LISTING (HOME) -->
+<div id="pg-home" class="scr on">
+  <div class="hero">
+    <div class="search-wrap">
+      <h1 style="font-size:22px;font-weight:700;text-align:center;margin-bottom:6px">Temukan properti impian</h1>
+      <p style="font-size:13px;color:var(--text2);text-align:center;margin-bottom:18px">Listing terpercaya di Juma House — chat langsung ke WhatsApp penjual</p>
+      <div class="search-box">
+        <input type="text" id="q-inp" placeholder="Cari lokasi, nama, jenis properti..." oninput="doSearch()">
+        <button class="sbtn" onclick="doSearch()"><i class="ti ti-search"></i> Cari</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <!-- STATS -->
+    <div class="grid4" id="stat-row" style="margin-bottom:18px"></div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+        <div class="tabs">
+          <button class="tab on" onclick="setFil('semua',this)">Semua</button>
+          <button class="tab" onclick="setFil('dijual',this)">Dijual</button>
+          <button class="tab" onclick="setFil('disewa',this)">Disewa</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <select class="inp" id="f-type" onchange="doSearch()" style="width:130px;padding:7px 10px;font-size:12px">
+            <option value="">Semua Tipe</option>
+            <option value="rumah">Rumah</option>
+            <option value="apartemen">Apartemen</option>
+            <option value="tanah">Tanah</option>
+            <option value="ruko">Ruko</option>
+            <option value="vila">Vila</option>
+          </select>
+          <select class="inp" id="f-sort" onchange="doSearch()" style="width:140px;padding:7px 10px;font-size:12px">
+            <option value="newest">Terbaru</option>
+            <option value="price-asc">Harga ↑</option>
+            <option value="price-desc">Harga ↓</option>
+            <option value="area-desc">Luas Terbesar</option>
+          </select>
+          <button class="btn btn-sm" onclick="toggleAdvFilter()" id="adv-btn"><i class="ti ti-adjustments-horizontal"></i> Filter</button>
+        </div>
+      </div>
+      <!-- ADVANCED FILTER -->
+      <div id="adv-filter" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
+        <div class="grid3" style="gap:12px;margin-bottom:12px">
+          <div>
+            <p class="filter-title">Harga Maks</p>
+            <div class="range-wrap">
+              <input type="range" id="f-price" min="0" max="20" value="20" step="1" oninput="doSearch();updSliders()">
+              <span class="range-val" id="f-price-lbl">Bebas</span>
+            </div>
+          </div>
+          <div>
+            <p class="filter-title">Kamar Tidur Min</p>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-sm" onclick="setBedFilter(0)" id="bf-0" style="background:var(--bg3)">Semua</button>
+              <button class="btn btn-sm" onclick="setBedFilter(1)" id="bf-1">1+</button>
+              <button class="btn btn-sm" onclick="setBedFilter(2)" id="bf-2">2+</button>
+              <button class="btn btn-sm" onclick="setBedFilter(3)" id="bf-3">3+</button>
+            </div>
+          </div>
+          <div>
+            <p class="filter-title">Luas Min (m²)</p>
+            <div class="range-wrap">
+              <input type="range" id="f-area" min="0" max="500" value="0" step="10" oninput="doSearch();updSliders()">
+              <span class="range-val" id="f-area-lbl">0 m²</span>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-sm" onclick="resetFilters()"><i class="ti ti-x"></i> Reset Filter</button>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <p id="result-lbl" style="font-size:13px;color:var(--text2);font-weight:500"></p>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</div>
+
+<!-- PAGE: DETAIL -->
+<div id="pg-detail" class="scr">
+  <div style="padding:12px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--bg);position:sticky;top:56px;z-index:50">
+    <button onclick="goHome()" class="btn btn-sm"><i class="ti ti-arrow-left"></i> Kembali</button>
+    <span style="font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" id="det-title-nav"></span>
+  </div>
+  <div class="sec" style="max-width:780px">
+    <div id="det-content"></div>
+  </div>
+</div>
+
+<!-- PAGE: ADD/EDIT LISTING -->
+<div id="pg-add" class="scr">
+  <div style="padding:12px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--bg);position:sticky;top:56px;z-index:50">
+    <button onclick="cancelAdd()" class="btn btn-sm"><i class="ti ti-arrow-left"></i> Batal</button>
+    <span style="font-size:14px;font-weight:700" id="add-title">Pasang Iklan Baru</span>
+  </div>
+  <div style="max-width:640px;margin:0 auto;padding:20px 20px 60px">
+    <div id="add-account-info" style="background:var(--bg2);padding:12px;border-radius:var(--r);border:1px solid var(--border);display:flex;align-items:center;gap:10px;margin-bottom:18px">
+      <i class="ti ti-user-check" style="font-size:20px;color:var(--blue)"></i>
+      <div>
+        <p style="font-size:11px;color:var(--text3)">Listing akan diterbitkan sebagai:</p>
+        <p style="font-size:13px;font-weight:700" id="add-author"></p>
+      </div>
+    </div>
+    <div id="add-notif" class="notif"></div>
+    <div style="margin-bottom:16px">
+      <label class="lbl">Foto Properti</label>
+      <div class="upload-zone" id="upload-zone">
+        <input type="file" id="f-img" accept="image/*" onchange="handleImg(event)">
+        <div id="upload-placeholder">
+          <i class="ti ti-camera" style="font-size:28px;color:var(--text3);margin-bottom:6px"></i>
+          <p style="font-size:13px;font-weight:500">Klik atau seret foto properti</p>
+          <p style="font-size:11px;color:var(--text3);margin-top:3px">JPG, PNG, WebP — maks. 10 MB</p>
+        </div>
+        <img id="img-preview" alt="" style="max-width:100%;max-height:200px;border-radius:var(--r);display:none;margin:0 auto">
+      </div>
+    </div>
+    <div style="margin-bottom:14px">
+      <label class="lbl" for="f-title">Judul Iklan *</label>
+      <input class="inp" id="f-title" type="text" placeholder="Contoh: Rumah 3KT strategis di Cipete">
+    </div>
+    <div class="grid2" style="margin-bottom:14px">
+      <div>
+        <label class="lbl">Jenis Properti *</label>
+        <select class="inp" id="f-type-add">
+          <option value="rumah">Rumah</option>
+          <option value="apartemen">Apartemen</option>
+          <option value="tanah">Tanah</option>
+          <option value="ruko">Ruko / Komersial</option>
+          <option value="vila">Vila</option>
+        </select>
+      </div>
+      <div>
+        <label class="lbl">Status Penawaran *</label>
+        <select class="inp" id="f-status">
+          <option value="dijual">Dijual</option>
+          <option value="disewa">Disewa</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-bottom:14px">
+      <label class="lbl">Harga (Rp) *</label>
+      <input class="inp" id="f-price" type="text" placeholder="Contoh: 2.500.000.000" oninput="fmtPrice(this)">
+    </div>
+    <div style="margin-bottom:14px">
+      <label class="lbl">Lokasi / Alamat *</label>
+      <input class="inp" id="f-loc" type="text" placeholder="Contoh: Cipete, Jakarta Selatan">
+    </div>
+    <div style="margin-bottom:14px">
+      <label class="lbl">Pin Lokasi Peta *</label>
+      <div class="map-box" id="map-box" onclick="pinMap()">
+        <i class="ti ti-map-pin" id="map-icon" style="font-size:24px;color:var(--text3)"></i>
+        <p id="map-text" style="font-size:12px;font-weight:500;margin-top:4px;color:var(--text3)">Klik untuk tandai lokasi di peta</p>
+        <p id="map-coords" style="font-size:11px;color:var(--green);margin-top:2px;display:none"></p>
+      </div>
+      <input type="hidden" id="f-coords">
+    </div>
+    <div class="grid2" style="margin-bottom:14px">
+      <div>
+        <label class="lbl">Kamar Tidur</label>
+        <input class="inp" id="f-bed" type="number" min="0" placeholder="0">
+      </div>
+      <div>
+        <label class="lbl">Kamar Mandi</label>
+        <input class="inp" id="f-bath" type="number" min="0" placeholder="0">
+      </div>
+    </div>
+    <div style="margin-bottom:14px">
+      <label class="lbl">Luas Bangunan / Tanah (m²)</label>
+      <input class="inp" id="f-area-add" type="number" min="0" placeholder="Contoh: 120">
+    </div>
+    <div class="grid2" style="margin-bottom:14px">
+      <div>
+        <label class="lbl">Lebar Tanah (m)</label>
+        <input class="inp" id="f-width" type="number" min="0" placeholder="Contoh: 8">
+      </div>
+      <div>
+        <label class="lbl">Lantai</label>
+        <input class="inp" id="f-floor" type="number" min="1" placeholder="1">
+      </div>
+    </div>
+    <div style="margin-bottom:14px">
+      <label class="lbl">Sertifikat / Legalitas</label>
+      <select class="inp" id="f-cert">
+        <option value="SHM">SHM (Sertifikat Hak Milik)</option>
+        <option value="HGB">HGB (Hak Guna Bangunan)</option>
+        <option value="SHSRS">SHSRS (Apartemen)</option>
+        <option value="Girik">Girik</option>
+        <option value="Lainnya">Lainnya</option>
+      </select>
+    </div>
+    <div style="margin-bottom:14px">
+      <label class="lbl">Nomor WhatsApp Agen *</label>
+      <div class="inp-icon">
+        <i class="ti ti-brand-whatsapp"></i>
+        <input class="inp" id="f-wa" type="tel" placeholder="628xxxxxxxx">
+      </div>
+    </div>
+    <div style="margin-bottom:14px">
+      <label class="lbl">Tag / Fitur Unggulan</label>
+      <div id="tag-list" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px"></div>
+    </div>
+    <div style="margin-bottom:20px">
+      <label class="lbl">Deskripsi Properti</label>
+      <textarea class="inp" id="f-desc" rows="4" style="resize:vertical;min-height:90px" placeholder="Ceritakan fasilitas, akses, sertifikat, keunggulan..."></textarea>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button onclick="cancelAdd()" class="btn" style="flex:0 0 auto">Batal</button>
+      <button onclick="doSubmit()" class="btn btn-green" style="flex:1;padding:12px"><i class="ti ti-check"></i> <span id="submit-lbl">Publikasikan Listing</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: FAVORIT -->
+<div id="pg-fav" class="scr">
+  <div style="padding:12px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--bg);position:sticky;top:56px;z-index:50">
+    <button onclick="goHome()" class="btn btn-sm"><i class="ti ti-arrow-left"></i> Kembali</button>
+    <span style="font-size:14px;font-weight:700">Properti Favorit</span>
+  </div>
+  <div class="sec">
+    <div id="fav-grid"></div>
+  </div>
+</div>
+
+<!-- PAGE: MY LISTINGS -->
+<div id="pg-mylist" class="scr">
+  <div style="padding:12px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--bg);position:sticky;top:56px;z-index:50">
+    <button onclick="goHome()" class="btn btn-sm"><i class="ti ti-arrow-left"></i> Kembali</button>
+    <span style="font-size:14px;font-weight:700">Listing Saya</span>
+    <button onclick="goAdd()" class="btn btn-green btn-sm" style="margin-left:auto"><i class="ti ti-plus"></i> Tambah</button>
+  </div>
+  <div class="sec" id="mylist-content"></div>
+</div>
+
+<!-- PAGE: PROFILE -->
+<div id="pg-profile" class="scr">
+  <div style="padding:12px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--bg);position:sticky;top:56px;z-index:50">
+    <button onclick="goHome()" class="btn btn-sm"><i class="ti ti-arrow-left"></i> Kembali</button>
+    <span style="font-size:14px;font-weight:700">Profil Saya</span>
+  </div>
+  <div style="max-width:560px;margin:0 auto;padding:20px 20px 60px" id="profile-content"></div>
+</div>
+
+</div><!-- /#scr-app -->
+
+<!-- MODAL: KPR CALCULATOR -->
+<div class="modal-overlay hidden" id="modal-kpr">
+  <div class="modal">
+    <div class="modal-head">
+      <h3><i class="ti ti-calculator" style="font-size:16px;vertical-align:-2px;margin-right:4px"></i> Kalkulator KPR</h3>
+      <button onclick="closeModal('modal-kpr')" class="btn btn-icon btn-sm"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div style="margin-bottom:14px">
+        <label class="lbl">Harga Properti (Rp)</label>
+        <input class="inp" id="kpr-price" type="text" placeholder="Contoh: 2.000.000.000" oninput="fmtPrice(this);calcKPR()">
+      </div>
+      <div class="grid2" style="margin-bottom:14px">
+        <div>
+          <label class="lbl">Uang Muka (%)</label>
+          <input class="inp" id="kpr-dp" type="number" value="20" min="1" max="90" oninput="calcKPR()">
+        </div>
+        <div>
+          <label class="lbl">Tenor (tahun)</label>
+          <input class="inp" id="kpr-tenor" type="number" value="15" min="1" max="30" oninput="calcKPR()">
+        </div>
+      </div>
+      <div style="margin-bottom:14px">
+        <label class="lbl">Bunga per Tahun (%)</label>
+        <div class="range-wrap">
+          <input type="range" id="kpr-rate" min="3" max="15" value="9" step="0.5" oninput="calcKPR()">
+          <span class="range-val" id="kpr-rate-lbl">9%</span>
+        </div>
+      </div>
+      <div class="kpr-result" id="kpr-result">
+        <p class="sub">Estimasi cicilan per bulan</p>
+        <p class="num" id="kpr-monthly">—</p>
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(22,101,52,.15)">
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--green);margin-bottom:4px">
+            <span>Uang Muka</span><strong id="kpr-dp-val">—</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--green);margin-bottom:4px">
+            <span>Pinjaman</span><strong id="kpr-loan">—</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--green)">
+            <span>Total Bayar</span><strong id="kpr-total">—</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CONFIRM DELETE -->
+<div class="modal-overlay hidden" id="modal-del">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-body" style="text-align:center;padding:28px">
+      <div style="width:56px;height:56px;background:var(--red-bg);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:24px;color:var(--red)">
+        <i class="ti ti-trash"></i>
+      </div>
+      <h3 style="font-size:16px;font-weight:700;margin-bottom:6px">Hapus Listing?</h3>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:18px">Listing ini akan dihapus permanen dan tidak bisa dikembalikan.</p>
+      <div style="display:flex;gap:10px">
+        <button onclick="closeModal('modal-del')" class="btn" style="flex:1">Batal</button>
+        <button onclick="confirmDelete()" class="btn btn-danger" style="flex:1">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== DATA & STATE ====================
+const TAGS_OPTS = ['Pool','Garasi','Furnished','AC','CCTV','Carport','Taman','Rooftop','Gudang','Smart Home'];
+const PBG = {rumah:'#dcfce7',apartemen:'#dbeafe',tanah:'#fef3c7',ruko:'#f3f4f6',vila:'#dcfce7'};
+const PIC = {rumah:'ti-home',apartemen:'ti-building',tanah:'ti-map-2',ruko:'ti-building-store',vila:'ti-trees'};
+const PTC = {rumah:'#166534',apartemen:'#1d4ed8',tanah:'#b45309',ruko:'#4b5563',vila:'#0f766e'};
+const TL  = {rumah:'Rumah',apartemen:'Apartemen',tanah:'Tanah',ruko:'Ruko',vila:'Vila'};
+
+let state = {
+  user: null,
+  fil: 'semua',
+  bedFil: 0,
+  listings: [],
+  favs: [],
+  editId: null,
+  deleteId: null,
+  mapPinned: false,
+  uploadedImg: null,
+  selectedTags: [],
+  activity: [],
+  darkMode: false
+};
+
+// ==================== INIT ====================
+function init() {
+  const saved = lsGet('jh_user');
+  const listings = lsGet('jh_listings');
+  const favs = lsGet('jh_favs');
+  const dark = lsGet('jh_dark');
+  state.listings = listings || [];
+  if (favs) state.favs = favs;
+  if (dark) { state.darkMode = dark; applyDark(); }
+  if (saved) { state.user = saved; showApp(); }
+  else showScr('scr-login');
+}
+
+function lsSave(k,v){ try{localStorage.setItem(k,JSON.stringify(v));}catch(e){} }
+function lsGet(k){ try{const v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;} }
+
+// ==================== SCREENS ====================
+function showScr(id) {
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  window.scrollTo(0,0);
+}
+function showPage(id) {
+  document.querySelectorAll('#scr-app .scr').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  window.scrollTo(0,0);
+}
+function showApp() {
+  showScr('scr-app');
+  updateNav();
+  renderHome();
+  showPage('pg-home');
+}
+function goHome() { renderHome(); showPage('pg-home'); }
+function goFav() { renderFav(); showPage('pg-fav'); closeMenu(); }
+function goProfile() { renderProfile(); showPage('pg-profile'); }
+function goMyListings() { renderMyListings(); showPage('pg-mylist'); }
+function goAdd() {
+  state.editId = null;
+  state.mapPinned = false;
+  state.uploadedImg = null;
+  state.selectedTags = [];
+  resetAddForm();
+  document.getElementById('add-title').textContent = 'Pasang Iklan Baru';
+  document.getElementById('submit-lbl').textContent = 'Publikasikan Listing';
+  document.getElementById('add-author').textContent = state.user.name + ' (Terverifikasi)';
+  renderTags();
+  showPage('pg-add');
+}
+function cancelAdd() { state.editId ? goMyListings() : goHome(); }
+
+// ==================== AUTH ====================
+function doLogin() {
+  const user = document.getElementById('l-user').value.trim();
+  const pass = document.getElementById('l-pass').value;
+  const nb = document.getElementById('login-notif');
+  if (!user || !pass) { showNotif(nb,'er','Isi username dan password.'); return; }
+  const accounts = lsGet('jh_accounts') || [];
+  const found = accounts.find(a=>a.username===user && a.password===pass);
+  if (!found) { showNotif(nb,'er','Username atau password salah.'); return; }
+  const u = {name:found.name,username:found.username,email:found.email,wa:found.wa,joined:found.joined};
+  state.user = u; lsSave('jh_user',u);
+  addActivity('login','Berhasil masuk ke akun');
+  showApp();
+}
+
+function doRegister() {
+  const nb = document.getElementById('reg-notif');
+  const name = document.getElementById('r-name').value.trim();
+  const user = document.getElementById('r-user').value.trim().toLowerCase();
+  const email = document.getElementById('r-email').value.trim();
+  const wa = document.getElementById('r-wa').value.trim();
+  const pass = document.getElementById('r-pass').value;
+  const pass2 = document.getElementById('r-pass2').value;
+  if (!name||!user||!email||!wa||!pass) { showNotif(nb,'er','Semua kolom wajib diisi.'); return; }
+  if (!/^[a-z0-9_]+$/.test(user)) { showNotif(nb,'er','Username hanya boleh huruf kecil, angka, dan underscore.'); return; }
+  if (pass.length < 6) { showNotif(nb,'er','Password minimal 6 karakter.'); return; }
+  if (pass !== pass2) { showNotif(nb,'er','Konfirmasi password tidak cocok.'); return; }
+  const accounts = lsGet('jh_accounts') || [];
+  if (accounts.find(a=>a.username===user)) { showNotif(nb,'er','Username sudah digunakan, pilih yang lain.'); return; }
+  accounts.push({name,username:user,email,wa,password:pass,joined:Date.now()});
+  lsSave('jh_accounts',accounts);
+  const u = {name,username:user,email,wa,joined:Date.now()};
+  state.user = u; lsSave('jh_user',u);
+  addActivity('register','Akun baru berhasil dibuat');
+  showToast('✓ Akun berhasil dibuat! Selamat datang di Juma House, '+name);
+  showApp();
+}
+
+function doLogout() {
+  addActivity('logout','Keluar dari akun');
+  state.user = null; lsSave('jh_user',null);
+  document.getElementById('l-user').value = '';
+  document.getElementById('l-pass').value = '';
+  closeMenu();
+  showScr('scr-login');
+}
+
+function goLogin() { showScr('scr-login'); }
+function goReg() { showScr('scr-reg'); }
+
+// ==================== NAV ====================
+function updateNav() {
+  if (!state.user) return;
+  const initials = state.user.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('nav-avatar').textContent = initials;
+  document.getElementById('nav-name').textContent = state.user.name.split(' ')[0];
+  document.getElementById('menu-name').textContent = state.user.name;
+  document.getElementById('menu-email').textContent = state.user.email || '';
+  updateFavBadge();
+}
+function updateFavBadge() {
+  const b = document.getElementById('fav-badge');
+  if (state.favs.length > 0) { b.classList.remove('hidden'); b.textContent = state.favs.length; }
+  else b.classList.add('hidden');
+}
+function toggleUserMenu() { document.getElementById('user-menu').classList.toggle('hidden'); }
+function closeMenu() { document.getElementById('user-menu').classList.add('hidden'); }
+document.addEventListener('click', e => {
+  const menu = document.getElementById('user-menu');
+  if (!menu) return;
+  if (!menu.classList.contains('hidden') && !menu.parentElement.contains(e.target)) closeMenu();
+});
+
+// ==================== HOME / LISTING ====================
+function renderHome() {
+  renderStats();
+  doSearch();
+}
+function renderStats() {
+  const tot = state.listings.length;
+  const j = state.listings.filter(p=>p.st==='dijual').length;
+  const s = state.listings.filter(p=>p.st==='disewa').length;
+  const mine = state.listings.filter(p=>p.user===state.user?.name).length;
+  document.getElementById('stat-row').innerHTML = [
+    {n:tot,l:'Total Listing',i:'ti-building'},
+    {n:j,l:'Dijual',i:'ti-tag'},
+    {n:s,l:'Disewa',i:'ti-key'},
+    {n:mine,l:'Listing Saya',i:'ti-user'},
+  ].map(x=>`<div class="stat-card"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><i class="ti ${x.i}" style="font-size:18px;color:var(--green-mid)"></i></div><div class="stat-num">${x.n}</div><div class="stat-lbl">${x.l}</div></div>`).join('');
+}
+
+let filState = 'semua';
+function setFil(f,el) {
+  filState = f;
+  document.querySelectorAll('#pg-home .tab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  doSearch();
+}
+
+function doSearch() {
+  const q = (document.getElementById('q-inp')?.value||'').toLowerCase();
+  const type = document.getElementById('f-type')?.value||'';
+  const sort = document.getElementById('f-sort')?.value||'newest';
+  const priceMax = parseInt(document.getElementById('f-price')?.value||20);
+  const areaMin = parseInt(document.getElementById('f-area')?.value||0);
+  const PRICES = [0,500e6,750e6,1e9,1.5e9,2e9,3e9,4e9,5e9,6e9,7e9,8e9,9e9,10e9,12e9,15e9,18e9,20e9,25e9,30e9,Infinity];
+  const maxP = PRICES[priceMax] ?? Infinity;
+
+  let filtered = state.listings.filter(p=>{
+    const okSt = filState==='semua'||p.st===filState;
+    const okQ = !q||p.title.toLowerCase().includes(q)||p.loc.toLowerCase().includes(q)||p.type.toLowerCase().includes(q);
+    const okType = !type||p.type===type;
+    const okPrice = priceMax>=20||p.price<=maxP;
+    const okBed = state.bedFil===0||p.bed>=state.bedFil;
+    const okArea = areaMin===0||p.area>=areaMin;
+    return okSt&&okQ&&okType&&okPrice&&okBed&&okArea;
+  });
+
+  filtered.sort((a,b)=>{
+    if(sort==='price-asc') return a.price-b.price;
+    if(sort==='price-desc') return b.price-a.price;
+    if(sort==='area-desc') return b.area-a.area;
+    return b.createdAt-a.createdAt;
+  });
+
+  document.getElementById('result-lbl').textContent = filtered.length + ' properti ditemukan';
+  const grid = document.getElementById('pgrid');
+  if (!filtered.length) {
+    const isFiltered = (document.getElementById('q-inp')?.value||'') || filState!=='semua' || (document.getElementById('f-type')?.value||'') || state.bedFil>0;
+    if (isFiltered) {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px 0;color:var(--text3)"><i class="ti ti-search-off" style="font-size:36px"></i><p style="margin-top:10px;font-size:14px">Tidak ada properti ditemukan.</p><button class="btn" onclick="resetFilters()" style="margin-top:12px">Reset Filter</button></div>`;
+    } else {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:56px 0;color:var(--text3)"><i class="ti ti-building-estate" style="font-size:44px;color:var(--border2)"></i><p style="margin-top:12px;font-size:15px;font-weight:600;color:var(--text2)">Belum ada listing properti</p><p style="font-size:13px;margin-top:6px">Jadilah yang pertama memasang iklan di Juma House!</p><button class="btn btn-green" onclick="goAdd()" style="margin-top:16px"><i class="ti ti-plus"></i> Pasang Iklan Sekarang</button></div>`;
+    }
+    return;
+  }
+  grid.innerHTML = filtered.map(p=>renderCard(p)).join('');
+}
+
+function renderCard(p) {
+  const isFav = state.favs.includes(p.id);
+  const bg = PBG[p.type]||'#f3f4f6';
+  const ic = PIC[p.type]||'ti-home';
+  const tc = PTC[p.type]||'#4b5563';
+  const isNew = (Date.now()-p.createdAt) < 86400000*2;
+  const ph = p.img
+    ? `<img src="${p.img}" alt="${p.title}" loading="lazy">`
+    : `<div class="ph-placeholder" style="background:${bg}"><i class="ti ${ic}" style="font-size:52px;color:${tc}"></i></div>`;
+  const tags = p.tags&&p.tags.length ? p.tags.slice(0,2).map(t=>`<span style="font-size:10px;background:rgba(0,0,0,.06);color:var(--text2);padding:2px 6px;border-radius:4px;font-weight:500">${t}</span>`).join('') : '';
+  return `<div class="card pcard" onclick="openDetail(${p.id})">
+    <div class="ph">
+      ${ph}
+      <div class="badges">
+        <span class="bdg ${p.st==='dijual'?'bdg-jual':'bdg-sewa'}">${p.st==='dijual'?'Dijual':'Disewa'}</span>
+        <span class="bdg bdg-type">${TL[p.type]||p.type}</span>
+        ${isNew?'<span class="bdg bdg-new">Baru</span>':''}
+      </div>
+      <button class="fav-btn ${isFav?'active':''}" onclick="toggleFav(event,${p.id})" title="${isFav?'Hapus dari favorit':'Tambah ke favorit'}">
+        <i class="ti ${isFav?'ti-heart-filled':'ti-heart'}" style="${isFav?'color:#e11d48':''}"></i>
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="price">${frp(p.price)}${p.st==='disewa'?'<span style="font-size:11px;color:var(--text3);font-weight:400">/bln</span>':''}</div>
+      <div class="ptitle">${p.title}</div>
+      <div class="ploc"><i class="ti ti-map-pin"></i>${p.loc}</div>
+      ${tags?`<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px">${tags}</div>`:''}
+      <div class="specs">
+        <span class="spec"><i class="ti ti-bed"></i>${p.bed||'—'} KT</span>
+        <span class="spec"><i class="ti ti-bath"></i>${p.bath||'—'} KM</span>
+        <span class="spec"><i class="ti ti-ruler-2"></i>${p.area||'—'} m²</span>
+      </div>
+      <div class="actions" onclick="event.stopPropagation()">
+        <button onclick="openDetail(${p.id})" class="btn btn-sm" style="flex:1">Detail</button>
+        <a class="btn btn-wa btn-sm" href="https://wa.me/${p.wa}?text=Halo%2C%20saya%20tertarik%20dengan%20properti%20${encodeURIComponent(p.title)}" target="_blank"><i class="ti ti-brand-whatsapp"></i> WA</a>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ==================== DETAIL ====================
+function openDetail(id) {
+  const p = state.listings.find(x=>x.id===id);
+  if (!p) return;
+  document.getElementById('det-title-nav').textContent = p.title;
+  const bg = PBG[p.type]||'#f3f4f6';
+  const ic = PIC[p.type]||'ti-home';
+  const tc = PTC[p.type]||'#4b5563';
+  const isFav = state.favs.includes(p.id);
+  const ph = p.img
+    ? `<img src="${p.img}" alt="${p.title}" class="det-img">`
+    : `<div class="det-img-placeholder" style="background:${bg}"><i class="ti ${ic}" style="font-size:72px;color:${tc}"></i></div>`;
+  const tagHtml = p.tags&&p.tags.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">${p.tags.map(t=>`<span class="bdg bdg-type"><i class="ti ti-check" style="font-size:11px"></i>${t}</span>`).join('')}</div>` : '';
+  document.getElementById('det-content').innerHTML = `
+    ${ph}
+    <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap">
+      <span class="bdg ${p.st==='dijual'?'bdg-jual':'bdg-sewa'}">${p.st==='dijual'?'Dijual':'Disewa'}</span>
+      <span class="bdg bdg-type">${TL[p.type]||p.type}</span>
+      ${p.cert?`<span class="bdg" style="background:var(--amber-bg);color:var(--amber)"><i class="ti ti-certificate" style="font-size:10px"></i>${p.cert}</span>`:''}
+    </div>
+    <div style="font-size:26px;font-weight:700;color:var(--green-mid);margin-bottom:4px">${frp(p.price)}${p.st==='disewa'?'<span style="font-size:14px;color:var(--text3);font-weight:400"> / bulan</span>':''}</div>
+    <h1 style="font-size:17px;font-weight:700;margin-bottom:10px">${p.title}</h1>
+    <div class="det-info-row"><i class="ti ti-map-pin"></i>${p.loc}</div>
+    <div class="det-info-row"><i class="ti ti-map"></i>Koordinat: ${p.coords||'—'}</div>
+    <div class="det-info-row"><i class="ti ti-user"></i>Diposting oleh <strong>${p.user||'—'}</strong></div>
+    <div class="det-info-row"><i class="ti ti-clock"></i>${timeAgo(p.createdAt)}</div>
+    <div class="det-specs">
+      <div class="det-spec"><div class="sv">${p.bed||'—'}</div><div class="sl">Kamar Tidur</div></div>
+      <div class="det-spec"><div class="sv">${p.bath||'—'}</div><div class="sl">Kamar Mandi</div></div>
+      <div class="det-spec"><div class="sv">${p.area||'—'} m²</div><div class="sl">Luas</div></div>
+      <div class="det-spec"><div class="sv">${p.floor||'—'}</div><div class="sl">Lantai</div></div>
+      <div class="det-spec"><div class="sv">${p.width||'—'} m</div><div class="sl">Lebar Tanah</div></div>
+      <div class="det-spec"><div class="sv">${p.cert||'—'}</div><div class="sl">Sertifikat</div></div>
+    </div>
+    ${tagHtml}
+    <div class="divider"></div>
+    <h2 style="font-size:14px;font-weight:700;margin-bottom:8px">Deskripsi</h2>
+    <p style="font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:20px">${p.desc||'Tidak ada deskripsi.'}</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button onclick="toggleFav(null,${p.id});renderFavBtn(${p.id})" class="btn ${isFav?'btn-danger':''}" id="fav-det-btn" style="flex:0 0 auto">
+        <i class="ti ${isFav?'ti-heart-filled':'ti-heart'}"></i> ${isFav?'Hapus Favorit':'Simpan Favorit'}
+      </button>
+      <button onclick="openKPR(${p.price})" class="btn" style="flex:0 0 auto"><i class="ti ti-calculator"></i> Hitung KPR</button>
+      <a class="btn btn-wa" style="flex:1" href="https://wa.me/${p.wa}?text=Halo%2C%20saya%20tertarik%20dengan%20${encodeURIComponent(p.title)}%20di%20${encodeURIComponent(p.loc)}" target="_blank"><i class="ti ti-brand-whatsapp"></i> Hubungi Agen</a>
+    </div>
+  `;
+  addActivity('view','Melihat properti: '+p.title);
+  showPage('pg-detail');
+}
+
+function renderFavBtn(id) {
+  const isFav = state.favs.includes(id);
+  const btn = document.getElementById('fav-det-btn');
+  if (!btn) return;
+  btn.className = 'btn '+(isFav?'btn-danger':'');
+  btn.innerHTML = `<i class="ti ${isFav?'ti-heart-filled':'ti-heart'}"></i> ${isFav?'Hapus Favorit':'Simpan Favorit'}`;
+}
+
+// ==================== FAVORIT ====================
+function toggleFav(e,id) {
+  if (e) e.stopPropagation();
+  const idx = state.favs.indexOf(id);
+  if (idx>=0) { state.favs.splice(idx,1); showToast('Dihapus dari favorit'); }
+  else { state.favs.push(id); showToast('✓ Ditambahkan ke favorit'); }
+  lsSave('jh_favs',state.favs);
+  updateFavBadge();
+  doSearch();
+}
+function renderFav() {
+  const favItems = state.listings.filter(p=>state.favs.includes(p.id));
+  const g = document.getElementById('fav-grid');
+  if (!favItems.length) {
+    g.innerHTML = `<div style="text-align:center;padding:48px 0;color:var(--text3)"><i class="ti ti-heart-off" style="font-size:36px"></i><p style="margin-top:10px;font-size:14px">Belum ada properti favorit.</p><button class="btn" onclick="goHome()" style="margin-top:12px">Jelajahi Properti</button></div>`;
+    return;
+  }
+  g.innerHTML = `<div class="pgrid">${favItems.map(p=>renderCard(p)).join('')}</div>`;
+}
+
+// ==================== ADD / EDIT ====================
+function resetAddForm() {
+  ['f-title','f-price','f-loc','f-bed','f-bath','f-area-add','f-width','f-floor','f-desc','f-wa'].forEach(id=>{
+    const el = document.getElementById(id); if(el) el.value='';
+  });
+  document.getElementById('f-type-add').value='rumah';
+  document.getElementById('f-status').value='dijual';
+  document.getElementById('f-cert').value='SHM';
+  document.getElementById('f-coords').value='';
+  document.getElementById('img-preview').style.display='none';
+  document.getElementById('upload-placeholder').style.display='block';
+  document.getElementById('add-notif').className='notif';
+  resetMapPin();
+  const wa = document.getElementById('f-wa');
+  if (wa && state.user) wa.value = state.user.wa||'';
+}
+
+function renderTags() {
+  document.getElementById('tag-list').innerHTML = TAGS_OPTS.map(t=>{
+    const sel = state.selectedTags.includes(t);
+    return `<button onclick="toggleTag('${t}')" class="bdg ${sel?'bdg-jual':'bdg-type'}" style="cursor:pointer;border:1px solid ${sel?'var(--blue)':'var(--border)'};padding:5px 10px;font-size:12px">${sel?'✓ ':''} ${t}</button>`;
+  }).join('');
+}
+function toggleTag(t) {
+  const i = state.selectedTags.indexOf(t);
+  if(i>=0) state.selectedTags.splice(i,1); else state.selectedTags.push(t);
+  renderTags();
+}
+
+function handleImg(e) {
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    state.uploadedImg = ev.target.result;
+    document.getElementById('img-preview').src = state.uploadedImg;
+    document.getElementById('img-preview').style.display = 'block';
+    document.getElementById('upload-placeholder').style.display = 'none';
+  };
+  r.readAsDataURL(f);
+}
+
+function pinMap() {
+  state.mapPinned = true;
+  const lat = (-6.2 - Math.random()*0.2).toFixed(4);
+  const lng = (106.8 + Math.random()*0.1).toFixed(4);
+  document.getElementById('f-coords').value = lat+', '+lng;
+  document.getElementById('map-box').classList.add('pinned');
+  document.getElementById('map-icon').className = 'ti ti-map-pin-filled';
+  document.getElementById('map-icon').style.color = 'var(--green-mid)';
+  document.getElementById('map-text').textContent = 'Lokasi berhasil di-pin!';
+  document.getElementById('map-text').style.color = 'var(--green)';
+  document.getElementById('map-coords').textContent = lat+', '+lng;
+  document.getElementById('map-coords').style.display = 'block';
+}
+function resetMapPin() {
+  state.mapPinned = false;
+  const mb = document.getElementById('map-box'); if(!mb) return;
+  mb.classList.remove('pinned');
+  document.getElementById('map-icon').className = 'ti ti-map-pin';
+  document.getElementById('map-icon').style.color = 'var(--text3)';
+  document.getElementById('map-text').textContent = 'Klik untuk tandai lokasi di peta';
+  document.getElementById('map-text').style.color = 'var(--text3)';
+  document.getElementById('map-coords').style.display = 'none';
+}
+
+function doSubmit() {
+  const nb = document.getElementById('add-notif');
+  const title = document.getElementById('f-title').value.trim();
+  const price = parsePrice(document.getElementById('f-price').value);
+  const loc = document.getElementById('f-loc').value.trim();
+  const wa = document.getElementById('f-wa').value.trim();
+  if (!title||!price||!loc||!wa) { showNotif(nb,'er','Isi semua kolom bertanda bintang (*).'); return; }
+  if (!state.mapPinned) { showNotif(nb,'er','Harap tandai lokasi di peta terlebih dahulu.'); return; }
+  const listing = {
+    id: state.editId || Date.now(),
+    title, type: document.getElementById('f-type-add').value,
+    st: document.getElementById('f-status').value,
+    price, loc,
+    bed: parseInt(document.getElementById('f-bed').value)||0,
+    bath: parseInt(document.getElementById('f-bath').value)||0,
+    area: parseInt(document.getElementById('f-area-add').value)||0,
+    floor: parseInt(document.getElementById('f-floor').value)||1,
+    width: parseInt(document.getElementById('f-width').value)||0,
+    cert: document.getElementById('f-cert').value,
+    desc: document.getElementById('f-desc').value.trim(),
+    wa, img: state.uploadedImg,
+    coords: document.getElementById('f-coords').value,
+    tags: [...state.selectedTags],
+    user: state.user.name,
+    createdAt: state.editId ? (state.listings.find(l=>l.id===state.editId)?.createdAt||Date.now()) : Date.now()
+  };
+  if (state.editId) {
+    const idx = state.listings.findIndex(l=>l.id===state.editId);
+    if (idx>=0) state.listings[idx] = listing;
+    showToast('✓ Listing berhasil diperbarui!');
+    addActivity('edit','Memperbarui listing: '+title);
+  } else {
+    state.listings.unshift(listing);
+    showToast('✓ Listing berhasil dipublikasikan!');
+    addActivity('add','Menambah listing baru: '+title);
+  }
+  lsSave('jh_listings',state.listings);
+  setTimeout(()=>{ state.editId ? goMyListings() : goHome(); }, 800);
+}
+
+// ==================== MY LISTINGS ====================
+function renderMyListings() {
+  const mine = state.listings.filter(p=>p.user===state.user.name);
+  const c = document.getElementById('mylist-content');
+  if (!mine.length) {
+    c.innerHTML = `<div style="text-align:center;padding:48px 0;color:var(--text3)"><i class="ti ti-list-search" style="font-size:36px"></i><p style="margin-top:10px;font-size:14px">Anda belum punya listing.</p><button class="btn btn-green" onclick="goAdd()" style="margin-top:12px"><i class="ti ti-plus"></i> Pasang Iklan Pertama</button></div>`;
+    return;
+  }
+  c.innerHTML = `<p style="font-size:13px;color:var(--text2);margin-bottom:14px">${mine.length} listing aktif</p>` + mine.map(p=>{
+    const bg = PBG[p.type]||'#f3f4f6';
+    const ic = PIC[p.type]||'ti-home';
+    const tc = PTC[p.type]||'#4b5563';
+    const thumb = p.img
+      ? `<img src="${p.img}" alt="${p.title}" class="my-listing-thumb">`
+      : `<div class="my-listing-thumb-ph" style="background:${bg}"><i class="ti ${ic}" style="font-size:20px;color:${tc}"></i></div>`;
+    return `<div class="my-listing-item">
+      ${thumb}
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.title}</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">${frp(p.price)} • ${p.loc}</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:1px">${timeAgo(p.createdAt)}</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0">
+        <button onclick="editListing(${p.id})" class="btn btn-sm btn-icon" title="Edit"><i class="ti ti-edit"></i></button>
+        <button onclick="promptDelete(${p.id})" class="btn btn-sm btn-icon btn-danger" title="Hapus"><i class="ti ti-trash"></i></button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function editListing(id) {
+  const p = state.listings.find(x=>x.id===id); if(!p) return;
+  state.editId = id;
+  state.uploadedImg = p.img||null;
+  state.selectedTags = [...(p.tags||[])];
+  state.mapPinned = !!p.coords;
+  document.getElementById('add-title').textContent = 'Edit Listing';
+  document.getElementById('submit-lbl').textContent = 'Simpan Perubahan';
+  document.getElementById('add-author').textContent = state.user.name + ' (Terverifikasi)';
+  document.getElementById('f-title').value = p.title;
+  document.getElementById('f-type-add').value = p.type;
+  document.getElementById('f-status').value = p.st;
+  document.getElementById('f-price').value = p.price.toLocaleString('id-ID');
+  document.getElementById('f-loc').value = p.loc;
+  document.getElementById('f-bed').value = p.bed;
+  document.getElementById('f-bath').value = p.bath;
+  document.getElementById('f-area-add').value = p.area;
+  document.getElementById('f-floor').value = p.floor||1;
+  document.getElementById('f-width').value = p.width||0;
+  document.getElementById('f-cert').value = p.cert||'SHM';
+  document.getElementById('f-wa').value = p.wa;
+  document.getElementById('f-desc').value = p.desc||'';
+  document.getElementById('f-coords').value = p.coords||'';
+  if (p.img) {
+    document.getElementById('img-preview').src = p.img;
+    document.getElementById('img-preview').style.display = 'block';
+    document.getElementById('upload-placeholder').style.display = 'none';
+  }
+  if (p.coords) {
+    document.getElementById('map-box').classList.add('pinned');
+    document.getElementById('map-icon').className = 'ti ti-map-pin-filled';
+    document.getElementById('map-icon').style.color = 'var(--green-mid)';
+    document.getElementById('map-text').textContent = 'Lokasi sudah di-pin';
+    document.getElementById('map-text').style.color = 'var(--green)';
+    document.getElementById('map-coords').textContent = p.coords;
+    document.getElementById('map-coords').style.display = 'block';
+  }
+  renderTags();
+  showPage('pg-add');
+}
+
+function promptDelete(id) {
+  state.deleteId = id;
+  openModal('modal-del');
+}
+function confirmDelete() {
+  const p = state.listings.find(x=>x.id===state.deleteId);
+  state.listings = state.listings.filter(x=>x.id!==state.deleteId);
+  lsSave('jh_listings',state.listings);
+  closeModal('modal-del');
+  addActivity('delete','Menghapus listing: '+(p?.title||''));
+  showToast('Listing berhasil dihapus.');
+  renderMyListings();
+  renderStats();
+}
+
+// ==================== PROFILE ====================
+function renderProfile() {
+  const u = state.user;
+  const mine = state.listings.filter(p=>p.user===u.name).length;
+  const acts = lsGet('jh_activity')||[];
+  const initials = u.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('profile-content').innerHTML = `
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
+      <div class="profile-avatar">${initials}</div>
+      <div>
+        <div style="font-size:17px;font-weight:700">${u.name}</div>
+        <div style="font-size:12px;color:var(--text3)">@${u.username}</div>
+        <div style="font-size:12px;color:var(--text3);margin-top:2px">Bergabung ${timeAgo(u.joined)}</div>
+      </div>
+    </div>
+    <div class="grid3" style="margin-bottom:20px">
+      <div class="profile-stat"><div class="stat-num">${mine}</div><div class="stat-lbl">Listing Aktif</div></div>
+      <div class="profile-stat"><div class="stat-num">${state.favs.length}</div><div class="stat-lbl">Favorit</div></div>
+      <div class="profile-stat"><div class="stat-num">${acts.length}</div><div class="stat-lbl">Aktivitas</div></div>
+    </div>
+    <div class="divider"></div>
+    <h2 class="sec-title">Edit Profil</h2>
+    <div id="prof-notif" class="notif"></div>
+    <div style="margin-bottom:14px"><label class="lbl">Nama Lengkap</label><input class="inp" id="prof-name" value="${u.name}"></div>
+    <div style="margin-bottom:14px"><label class="lbl">Email</label><input class="inp" id="prof-email" type="email" value="${u.email||''}"></div>
+    <div style="margin-bottom:14px"><label class="lbl">WhatsApp</label><input class="inp" id="prof-wa" type="tel" value="${u.wa||''}"></div>
+    <div style="margin-bottom:20px"><label class="lbl">Password Baru (kosongkan jika tidak diubah)</label><input class="inp" id="prof-pass" type="password" placeholder="Password baru..."></div>
+    <button onclick="saveProfile()" class="btn btn-green btn-block">Simpan Perubahan</button>
+    <div class="divider"></div>
+    <h2 class="sec-title">Riwayat Aktivitas</h2>
+    <div>${acts.slice(0,10).map(a=>`
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--bg2);color:var(--green-mid)"><i class="ti ti-activity" style="font-size:12px"></i></div>
+        <div><div style="font-size:13px;font-weight:500">${a.msg}</div><div style="font-size:11px;color:var(--text3)">${timeAgo(a.t)}</div></div>
+      </div>`).join('')||'<p style="color:var(--text3);font-size:13px">Belum ada aktivitas.</p>'}</div>
+  `;
+}
+
+function saveProfile() {
+  const nb = document.getElementById('prof-notif');
+  const name = document.getElementById('prof-name').value.trim();
+  const email = document.getElementById('prof-email').value.trim();
+  const wa = document.getElementById('prof-wa').value.trim();
+  const pass = document.getElementById('prof-pass').value;
+  if (!name) { showNotif(nb,'er','Nama tidak boleh kosong.'); return; }
+  state.user = {...state.user, name, email, wa};
+  lsSave('jh_user',state.user);
+  if (pass && pass.length>=6) {
+    const accounts = lsGet('jh_accounts')||[];
+    const idx = accounts.findIndex(a=>a.username===state.user.username);
+    if (idx>=0) { accounts[idx].password=pass; lsSave('jh_accounts',accounts); }
+  }
+  updateNav();
+  addActivity('profile','Memperbarui profil');
+  showNotif(nb,'ok','Profil berhasil disimpan!');
+}
+
+// ==================== ADVANCED FILTER ====================
+let advOpen = false;
+function toggleAdvFilter() {
+  advOpen = !advOpen;
+  const el = document.getElementById('adv-filter');
+  el.classList.toggle('hidden',!advOpen);
+  document.getElementById('adv-btn').innerHTML = advOpen ? '<i class="ti ti-x"></i> Tutup' : '<i class="ti ti-adjustments-horizontal"></i> Filter';
+}
+function updSliders() {
+  const prices = [0,'<500Jt','<750Jt','<1M','<1.5M','<2M','<3M','<4M','<5M','<6M','<7M','<8M','<9M','<10M','<12M','<15M','<18M','<20M','<25M','<30M','Bebas'];
+  const pv = document.getElementById('f-price')?.value||20;
+  document.getElementById('f-price-lbl').textContent = prices[pv];
+  const av = document.getElementById('f-area')?.value||0;
+  document.getElementById('f-area-lbl').textContent = av>0 ? av+' m²' : '0 m²';
+}
+function setBedFilter(n) {
+  state.bedFil = n;
+  [0,1,2,3].forEach(i=>{ const el=document.getElementById('bf-'+i); if(el) el.style.background=(i===n?'var(--green-bg)':''); el && (el.style.color=(i===n?'var(--green-mid)':''));});
+  doSearch();
+}
+function resetFilters() {
+  document.getElementById('q-inp').value='';
+  document.getElementById('f-type').value='';
+  document.getElementById('f-sort').value='newest';
+  if(document.getElementById('f-price')) document.getElementById('f-price').value=20;
+  if(document.getElementById('f-area')) document.getElementById('f-area').value=0;
+  state.bedFil=0; filState='semua';
+  setBedFilter(0); updSliders();
+  document.querySelectorAll('#pg-home .tab').forEach((t,i)=>{t.classList.toggle('on',i===0);});
+  doSearch();
+}
+
+// ==================== KPR CALCULATOR ====================
+function openKPR(price) {
+  if (price) document.getElementById('kpr-price').value = price.toLocaleString('id-ID');
+  calcKPR();
+  openModal('modal-kpr');
+}
+function calcKPR() {
+  document.getElementById('kpr-rate-lbl').textContent = document.getElementById('kpr-rate').value + '%';
+  const price = parsePrice(document.getElementById('kpr-price').value);
+  const dp = parseFloat(document.getElementById('kpr-dp').value)||20;
+  const tenor = parseFloat(document.getElementById('kpr-tenor').value)||15;
+  const rate = parseFloat(document.getElementById('kpr-rate').value)||9;
+  if (!price) { document.getElementById('kpr-monthly').textContent = '—'; return; }
+  const dpAmount = price * dp / 100;
+  const loan = price - dpAmount;
+  const monthly = rate / 100 / 12;
+  const n = tenor * 12;
+  const cicilan = loan * (monthly * Math.pow(1+monthly,n)) / (Math.pow(1+monthly,n)-1);
+  document.getElementById('kpr-monthly').textContent = frp(Math.round(cicilan));
+  document.getElementById('kpr-dp-val').textContent = frp(dpAmount);
+  document.getElementById('kpr-loan').textContent = frp(loan);
+  document.getElementById('kpr-total').textContent = frp(Math.round(cicilan*n));
+}
+
+// ==================== DARK MODE ====================
+function toggleDark() {
+  state.darkMode = !state.darkMode;
+  applyDark();
+  lsSave('jh_dark',state.darkMode);
+}
+function applyDark() {
+  document.documentElement.setAttribute('data-theme', state.darkMode?'dark':'');
+  document.getElementById('dark-icon').className = state.darkMode ? 'ti ti-sun' : 'ti ti-moon';
+}
+
+// ==================== MODALS ====================
+function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+// ==================== UTILS ====================
+function frp(n) {
+  if (!n) return '—';
+  if (n >= 1e9) { const v=n/1e9; return 'Rp '+(Number.isInteger(v)?v:v.toFixed(1))+' M'; }
+  if (n >= 1e6) return 'Rp '+Math.round(n/1e6)+' Jt';
+  return 'Rp '+n.toLocaleString('id-ID');
+}
+function fmtPrice(el) {
+  const r = el.value.replace(/\D/g,'');
+  el.value = r ? parseInt(r).toLocaleString('id-ID') : '';
+}
+function parsePrice(s) { return parseInt((s||'').replace(/\D/g,''))||0; }
+function timeAgo(ts) {
+  if (!ts) return '—';
+  const diff = Date.now()-ts;
+  const m = Math.floor(diff/60000), h=Math.floor(diff/3600000), d=Math.floor(diff/86400000);
+  if (d>30) return new Date(ts).toLocaleDateString('id-ID');
+  if (d>0) return d+' hari lalu';
+  if (h>0) return h+' jam lalu';
+  if (m>0) return m+' menit lalu';
+  return 'Baru saja';
+}
+function togglePass(id, btn) {
+  const el = document.getElementById(id);
+  const show = el.type==='password';
+  el.type = show?'text':'password';
+  btn.innerHTML = `<i class="ti ti-eye${show?'-off':''}"></i>`;
+}
+function checkStrength() {
+  const v = document.getElementById('r-pass').value;
+  let s = 0;
+  if(v.length>=6) s++;
+  if(v.length>=10) s++;
+  if(/[A-Z]/.test(v)) s++;
+  if(/[0-9]/.test(v)) s++;
+  if(/[^A-Za-z0-9]/.test(v)) s++;
+  const colors = ['#e11d48','#f97316','#eab308','#22c55e','#16a34a'];
+  const labels = ['Sangat lemah','Lemah','Cukup','Kuat','Sangat kuat'];
+  document.getElementById('pstr').style.width = (s*20)+'%';
+  document.getElementById('pstr').style.background = colors[s-1]||'#e11d48';
+  document.getElementById('pstr-lbl').textContent = v ? labels[s-1]||'' : '';
+}
+function showNotif(el,cls,msg) {
+  el.className='notif '+cls;
+  const icon = cls==='ok'?'ti-circle-check':cls==='er'?'ti-alert-circle':'ti-info-circle';
+  el.innerHTML = `<i class="ti ${icon}"></i> ${msg}`;
+  el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.innerHTML = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 3000);
+}
+function addActivity(type, msg) {
+  const acts = lsGet('jh_activity')||[];
+  acts.unshift({type,msg,t:Date.now()});
+  lsSave('jh_activity',acts.slice(0,50));
+}
+
+// ==================== START ====================
+init();
+updSliders();
+</script>
+</body>
+</html>
